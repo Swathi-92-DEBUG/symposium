@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz Unlock</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    text-align:center;
+    width:300px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    font-size:16px;
+    margin-bottom:15px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    background:#4facfe;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2d8cf0;
+}
+
+#msg{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Enter Password</h2>
+
+<input type="text" id="password" placeholder="Enter password">
+
+<br>
+
+<button onclick="checkPassword()">Submit</button>
+
+<p id="msg">Attempts left: 3</p>
+
+</div>
+
+<script>
+
+let attempts = 3;
+
+/* Add all participant passwords here */
+
+let validPasswords = [
+"PUZZLE1",
+"PUZZLE2",
+"PUZZLE3",
+"PUZZLE4",
+"PUZZLE5"
+];
+
+function checkPassword(){
+
+let userPass = document.getElementById("password").value;
+
+if(validPasswords.includes(userPass)){
+
+document.getElementById("msg").innerHTML="Correct! Opening quiz...";
+
+/* Kahoot quiz link */
+
+window.location.href="https://kahoot.it";
+
+}
+
+else{
+
+attempts--;
+
+document.getElementById("msg").innerHTML=
+"Wrong password. Attempts left: " + attempts;
+
+if(attempts==0){
+
+document.getElementById("msg").innerHTML=
+"No attempts left. Access locked.";
+
+document.querySelector("button").disabled=true;
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
